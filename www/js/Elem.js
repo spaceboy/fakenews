@@ -3,19 +3,20 @@ class Elem {
     element;
 
     constructor (context, el) {
+        let element;
         if (Elem.isDomObject(context)) {
             if (!el) {
                 this.element = context;
                 return;
             }
-            var element = context.querySelector(el);
+            element = context.querySelector(el);
             if (!element) {
                 return;
             }
             this.element = element;
             return;
         }
-        var element = (
+        element = (
             el
             ? (context instanceof Elem ? context.get() : context).querySelector(el)
             : document.querySelector(context)
@@ -367,8 +368,8 @@ class Elem {
     // When event is instance of Event, posts event,
     // otherwise creates new Event on event name (event) and parameters (params).
     post (event, params) {
-        let that = this;
-        window.setTimeout(that.trigger(event, params), 1);
+        const that = this;
+        window.setTimeout(() => that.trigger(event, params), 1);
     }
 
     // When current element IS NOT an SELECT element, returns null.
@@ -404,6 +405,7 @@ class Elem {
     // TRUE element removed
     // FALSE element not removed
     static removeElement (el) {
+        let e;
         if (Elem.isDomObject(el)) {
             if (el.parentNode) {
                 el.parentNode.removeChild(el);
@@ -411,13 +413,13 @@ class Elem {
             return true;
         }
         if (el instanceof Elem) {
-            var e = el.get();
+            e = el.get();
             if (e.parentNode) {
                 e.parentNode.removeChild(e);
             }
             return true;
         }
-        var e = document.querySelector(el);
+        e = document.querySelector(el);
         if (e.parentNode) {
             e.parentNode.removeChild(e);
             return true;
@@ -517,12 +519,13 @@ class Elem {
         if (typeof value !== "string") {
             return value;
         }
+        let attr;
         if (el.hasAttribute("data-prefix")) {
-            var attr = el.getAttribute("data-prefix");
+            attr = el.getAttribute("data-prefix");
             value = value.replace((new RegExp(`${attr}$`)), "")
         }
         if (el.hasAttribute("data-postfix")) {
-            var attr = el.getAttribute("data-postfix");
+            attr = el.getAttribute("data-postfix");
             value = value.replace((new RegExp(`^${attr}`)), "")
         }
         if (!el.hasAttribute("type")) {

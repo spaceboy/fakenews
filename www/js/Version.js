@@ -1,7 +1,7 @@
 class Version {
 
     static #parsePrimary (version) {
-        var a = version.split(".");
+        let a = version.split(".");
         switch (a.length) {
             case 3:
                 break;
@@ -13,7 +13,6 @@ class Version {
             default:
                 a = a.slice(-3);
         }
-        console.log(a);
         Each.for(a).do((n, i) => {
             a[i] = parseInt(n);
         });
@@ -21,8 +20,7 @@ class Version {
     }
 
     static parseVersion (version) {
-        var a = Version.#parsePrimary(version);
-        return a;
+        return Version.#parsePrimary(version);
     }
 
     static matchExact (expected, actual) {

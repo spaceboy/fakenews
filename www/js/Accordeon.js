@@ -6,7 +6,8 @@ class Accordeon {
         if (!displayShow) {
             displayShow = "block";
         }
-        for (var title of parent.querySelectorAll(openerQuerySelector)) {
+        let title;
+        for (title of parent.querySelectorAll(openerQuerySelector)) {
             let id = title.getAttribute("data-accordeon");
             if (!id) {
                 continue;
@@ -21,7 +22,7 @@ class Accordeon {
                 function (e) {
                     let body = document.getElementById(e.currentTarget.getAttribute("data-accordeon"));
                     let display = (body.style.display === "none" ? displayShow : "none");
-                    for (var el of parent.querySelectorAll(openerQuerySelector)) {
+                    for (let el of parent.querySelectorAll(openerQuerySelector)) {
                         let elem = document.getElementById(el.getAttribute("data-accordeon"));
                         if (elem) {
                             elem.style.display = "none";
@@ -37,8 +38,8 @@ class Accordeon {
                             : "fas fa-chevron-up"
                         )
                     );
-                    const formMain = document.getElementById("form-main");
-                    document.getElementById("canvas-wrapper").style.minHeight = (formMain.getClientRects()[0].height + 20) + "px";
+                    //const formMain = document.getElementById("form-main");
+                    //document.getElementById("canvas-wrapper").style.minHeight = (formMain.getClientRects()[0].height + 20) + "px";
                 }
             );
             title.setAttribute("class", "accordeon");
