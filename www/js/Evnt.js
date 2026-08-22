@@ -34,29 +34,30 @@ class Evnt {
     // event: string event name | object
     // listener: function event listener
     static onAll (el, event, listener) {
+        let element;
         // el is string (el is querySelector):
         if (typeof el === "string" || el instanceof String) {
-            for (var element of document.querySelectorAll(el)) {
+            for (element of document.querySelectorAll(el)) {
                 Evnt.#attachEvent(element, event, listener);
             }
             return Evnt;
         }
         // el is NodeList:
         if (el instanceof NodeList) {
-            for (var element of el) {
+            for (element of el) {
                 Evnt.#attachEvent(element, event, listener);
             }
             return Evnt;
         }
         // el has length (el is probably array):
         if (el.hasOwnProperty("length")) {
-            for (var i = 0, l = el.length; i < l; ++i) {
+            for (let i = 0, l = el.length; i < l; ++i) {
                 Evnt.#attachEvent(el[i], event, listener);
             }
             return Evnt;
         }
         // el is JSON or something:
-        for (var element in el) {
+        for (element in el) {
             Evnt.#attachEvent(element, event, listener);
         }
         return Evnt;

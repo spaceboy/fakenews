@@ -54,17 +54,17 @@ class Each {
         }
         switch (Each.method) {
             case "for":
-                for (var i = 0, l = Each.source.length; i < l; ++i) {
+                for (let i = 0, l = Each.source.length; i < l; ++i) {
                     Each.#execute(callback, Each.source[i], i, Each.source);
                 }
                 break;
             case "in":
-                for (var i in Each.source) {
+                for (let i in Each.source) {
                     Each.#execute(callback, Each.source[i], i, Each.source);
                 }
                 break;
             case "of":
-                for (var i of Each.source) {
+                for (let i of Each.source) {
                     Each.#execute(callback, i, Each.source);
                 }
                 break;
