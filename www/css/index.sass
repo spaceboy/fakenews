@@ -407,9 +407,25 @@ span.ball-inverse
 /* ------------------------------------------------------ */
 /* Editor                                                 */
 /* ------------------------------------------------------ */
+#panel-editor > .row
+    align-items: flex-start
+    display: flex
+    overflow: visible
+
+    &::after
+        display: none
+
+    > .column
+        float: none
+
+    > .column:has(> #form-main)
+        max-height: 100vh
+        overflow-y: auto
+        position: sticky
+        top: 0
+
 #form-main
-    display: contents
-    position: fixed
+    display: block
 
 table.editor
     width: 100%
