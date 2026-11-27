@@ -24,9 +24,9 @@ class CanvasImage {
             .style({
                 "backgroundPosition": Elem.valueById("form-image-align-horizontal") + " " + Elem.valueById("form-image-align-vertical"),
                 "backgroundSize": "cover",
-                "backgroundRepeat": "no-repeat",
-            })
-            formElem.value(height);
+                "backgroundRepeat": "no-repeat"
+            });
+        formElem.value(height);
     }
 }
 

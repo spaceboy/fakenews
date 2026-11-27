@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="cz">
+<html lang="cs">
     <head>
         <meta charset="utf-8">
         <title>Fakenews</title>
@@ -47,7 +47,7 @@
                         <li data-menu-target="#panel-help">Nápověda &amp; kredity</li>
                     </ul>
                 </div>
-                <div class="column-width-1">
+                <div class="column width-1">
                     <div id="btn-download"><i class="fas fa-download" title="Uložit obrázek"></i></div>
                     <div id="btn-image"><i class="fas fa-portrait" title="Náhled obrázku"></i></div>
                 </div>
@@ -214,6 +214,7 @@
                                 <tr>
                                     <th>Zobrazení</th>
                                     <td colspan="2"><label for="form-header-show"><input id="form-header-show" name="header-show" type="checkbox" data-default-value="no">&nbsp;Zobrazit hlavičku</label></td>
+                                </tr>
                             </tbody>
                             <thead>
                                 <tr>
@@ -406,10 +407,10 @@ Mauris dolor felis, sagittis at, luctus sed, aliquam non, tellus. Nam libero tem
                     <h2>Jak používat editor</h2>
                     <p>
                         Při psaní textu můžete využít &lt;i&gt;HTML formátování&lt;/i&gt; i jednoduchých značek
-                        pro <b>*tučné písmo,*</b> <i>_kurzívu,_</i> <u>=podtržení=</u>, <s>~přešktrtnutí~</s>&hellip;
+                        pro <b>*tučné písmo,*</b> <i>_kurzívu,_</i> <u>=podtržení=</u>, <s>~přeškrtnutí~</s>&hellip;
                     </p>
                     <p>
-                        Tři tečky <b>...</b> budou nahrazeny trojtečkou“ (&hellip;).
+                        Tři tečky <b>...</b> budou nahrazeny trojtečkou (&hellip;).
                     </p>
                     <p>
                         Nový řádek vytvoří nový odstavec.
@@ -440,7 +441,7 @@ Mauris dolor felis, sagittis at, luctus sed, aliquam non, tellus. Nam libero tem
                                 <th>(~=)</th><td>&asymp;</td>
                                 <th>(!=)</th><td>&ne;</td>
                                 <th>(>=)</th><td>&ge;</td>
-                                <th>(<=)</th><td>&le;</td>
+                                <th>(=&lt;)</th><td>&le;</td>
                             </tr>
                             <tr>
                                 <th>(+/-)</th><td>&plusmn;</td>
@@ -511,7 +512,7 @@ Mauris dolor felis, sagittis at, luctus sed, aliquam non, tellus. Nam libero tem
                     </p>
                     <h2>Několik jazykových tipů</h2>
                     <p>
-                        Všímejte si, prosím, stylu, jakým své texty píšete. Mnoho lidí například nazná pravidla pro psaní teček
+                        Všímejte si, prosím, stylu, jakým své texty píšete. Mnoho lidí například nezná pravidla pro psaní teček
                         v&nbsp;nadpisech a&nbsp;popiscích. Takže si pro jistotu připomeňme, že pokud stojí na samostatném řádku nebo jsou‑li
                         grafickou úpravou dostatečně odlišeny od ostatního textu, tečku na konec jednovětého titulku či popisku nepíšeme.
                         Pokud má popisek či titulek více vět, tečky za nimi píšeme. Za poslední větu u&nbsp;popisku tečku vložit můžeme,
@@ -529,7 +530,7 @@ Mauris dolor felis, sagittis at, luctus sed, aliquam non, tellus. Nam libero tem
                         Pokud chcete použít obrázek z&nbsp;disku, klikněte na tlačítko <b>Procházet&hellip;</b> a&nbsp;vyberte
                         obrázek v&nbsp;dialogu.<br>
                         Jestliže chcete použít obrázek z&nbsp;internetu, stačí zkopírovat jeho adresu (URL) a&nbsp;tu vložit
-                        do pole <b>Obrázek (URL)</b>. Po krátké chyvilce by se obrázek měl načíst a&nbsp;zobrazit. Pakliže se
+                        do pole <b>Obrázek (URL)</b>. Po krátké chvilce by se obrázek měl načíst a&nbsp;zobrazit. Pakliže se
                         tak nestane a&nbsp;text v poli zčervená, obrázek se nepodařilo načíst (můžete se pokusit získat ho jiným způsobem,
                         například si ho stáhnout na disk, nebo zkopírovat do schránky.)<br>
                         Při vkládání obrázku ze schránky nejprve klikněte do pole <b>Obrázek (URL)</b> a&nbsp;pak vložte obvyklým
