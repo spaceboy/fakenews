@@ -451,9 +451,25 @@ span.ball-inverse {
 /* ------------------------------------------------------ */
 /* Editor                                                 */
 /* ------------------------------------------------------ */
+#panel-editor > .row {
+  align-items: flex-start;
+  display: flex;
+  overflow: visible;
+}
+#panel-editor > .row::after {
+  display: none;
+}
+#panel-editor > .row > .column {
+  float: none;
+}
+#panel-editor > .row > .column:has(> #form-main) {
+  max-height: 100vh;
+  overflow-y: auto;
+  position: sticky;
+  top: 0;
+}
 #form-main {
-  display: contents;
-  position: fixed;
+  display: block;
 }
 
 table.editor {
