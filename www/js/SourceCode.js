@@ -52,7 +52,8 @@ class SourceCode {
     }
 
     onError (e) {
-        console.log("Error.");
+        console.error("Chyba při načítání souboru.", e);
+        alert("Soubor se nepodařilo načíst: neplatný formát.");
     }
 
     get () {
@@ -82,15 +83,22 @@ class SourceCode {
             var data = JSON.parse(source);
         } catch (e) {
             this.onError(e);
-            return;
+            return this;
+        }
+        if (data === null || typeof data !== "object" || data["data"] === null || typeof data["data"] !== "object") {
+            this.onError(new Error("Missing data section."));
+            return this;
         }
         Each
             .for(this.inputField)
             .do((id) => {
+                if (!data["data"].hasOwnProperty(id)) {
+                    return;
+                }
                 var el = document.getElementById(id);
                 if (this.filterApply.hasOwnProperty(id)) {
                     this.filterApply[id](data["data"][id]);
-                } else {
+                } else if (el) {
                     Elem.from(el).val(data["data"][id]);
                     Evnt.trigger(el, (el.hasAttribute("data-load-event") ? el.getAttribute("data-load-event") : "change"), true);
                 }
@@ -140,6 +148,7 @@ class SourceCodeFakeNews extends SourceCode {
         "form-perex-align",
         "form-perex-position",
         "form-image-align-horizontal",
+        "form-image-align-vertical",
         "form-image-flip-horizontally",
         "form-image-filter-blur",
         "form-image-filter-grayscale",

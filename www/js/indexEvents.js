@@ -125,7 +125,7 @@ Evnt.on("#form-main", {
             case "title-align":
                 Elem.from("#canvas-title").style("textAlign", v);
                 break;
-                case "date":
+            case "date":
                 v = v.trim();
                 if (v) {
                     Elem.from("#canvas-datetime").html(v);
