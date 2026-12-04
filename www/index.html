@@ -16,7 +16,7 @@
         <script src="js/Each.js"></script>
         <!--script src="js/UploadFile.js"></script-->
         <script src="js/LoadImage.js"></script>
-        <script src="js/StringConvert.js"></script>
+        <script src="js/StringConvert.js?1"></script>
         <script src="js/Accordeon.js?1"></script>
         <script src="js/Menu.js"></script>
         <script src="js/Splash.js"></script>
@@ -37,19 +37,20 @@
     <body>
         <div class="container">
             <div class="row">
-                <div class="column width-7">
+                <div class="column width-4">
                     <h1>Fake news!</h1>
                 </div>
-                <div class="column width-4 align-right">
+                <div class="column width-5 align-right">
                     <ul id="menu-main" data-menu-name="menu-main" data-menu-default="#panel-editor">
                         <li>Menu:</li>
                         <li data-menu-target="#panel-editor">Editor</li>
                         <li data-menu-target="#panel-help">Nápověda &amp; kredity</li>
                     </ul>
                 </div>
-                <div class="column width-1">
-                    <div id="btn-download"><i class="fas fa-download" title="Uložit obrázek"></i></div>
+                <div class="column width-3">
                     <div id="btn-image"><i class="fas fa-portrait" title="Náhled obrázku"></i></div>
+                    <div id="btn-download"><i class="fas fa-download" title="Uložit obrázek"></i></div>
+                    <div id="btn-upload"><i class="fas fa-upload" title="Načíst článek"></i></div>
                 </div>
             </div>
         </div><!-- /.container -->
@@ -390,10 +391,6 @@ Mauris dolor felis, sagittis at, luctus sed, aliquam non, tellus. Nam libero tem
                                 <tr>
                                     <th></th>
                                     <td colspan="2"><span class="eye-button" id="source-download"><i class="eye fas fa-download"></i> download zdrojového kódu</span></td>
-                                </tr>
-                                <tr>
-                                    <th></th>
-                                    <td colspan="2"><span class="eye-button" id="source-upload"><i class="eye fas fa-upload"></i> upload zdrojového kódu</span></td>
                                 </tr>
                             </tbody>
                         </table>

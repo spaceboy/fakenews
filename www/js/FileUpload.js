@@ -13,10 +13,18 @@ class UploadFile {
     // Additional parameter for "onLoad"
     param;
 
-    constructor (accept, params) {
+    /**
+     * Create file uploader.
+     *
+     * @param accept Mime/type accepted.
+     * @param ext    Allowed file extension(s), zB. ".json" or ".jpg, .jpeg, .png".
+     * @param params Additional attributes for input element.
+     */
+    constructor (accept, ext, params) {
         this.acceptStart = accept;
-        var fu = document.createElement("input");
+        const fu = document.createElement("input");
         fu.type = "file";
+        fu.accept = ext;
         fu.style.display = "none";
         for (var i in params) {
             fu.setAttribute(i, params[i]);

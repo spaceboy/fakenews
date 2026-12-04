@@ -273,7 +273,7 @@ Evnt.on("#form-main", {
         let v = Elem.from(t).value();
         switch (t.getAttribute("name")) {
             case "header-text":
-                var headline = StringConvert.line(v);
+                const headline = StringConvert.line(v);
                 Elem.from("#headline").html(headline);
                 if (headline) {
                     document.title = `${headline} [Fakenews]`
@@ -287,6 +287,7 @@ Evnt.on("#form-main", {
                 Elem.from("#subheadline").html(StringConvert.line(v));
                 break;
             case "title":
+                Elem.from("#form-filename").value = StringConvert.snakeCase(v);
                 Elem.from("#canvas-title").html(StringConvert.line(v));
                 break;
             case "perex":
@@ -346,6 +347,13 @@ function showError (error) {
     alert("ERROR\n" + error);
 }
 
+// Source code upload.
+Evnt.on("#btn-upload", "click", () => {
+    (new FileUploadText("text/json", ".json", {}))
+        .onLoad(SourceCodeFakeNews.applySource)
+        .upload();
+});
+
 // Generate and then download image.
 Evnt.on("#btn-download", "click", (e) => {
     e.preventDefault();
@@ -353,7 +361,7 @@ Evnt.on("#btn-download", "click", (e) => {
     switch (Elem.valueById("form-fileformat")) {
         case "png":
             domtoimage
-                .toPng(document.getElementById("canvas"))
+                .toPng(document.getElementById("canvas"), {})
                 .then(downloadImage)
                 .catch(showError);
             break;
@@ -371,7 +379,7 @@ Evnt.on("#btn-image", "click", (e) => {
     e.preventDefault();
     Splash.show();
     domtoimage
-        .toPng(document.getElementById("canvas"))
+        .toPng(document.getElementById("canvas"), {})
         .then((dataUrl) => {
             Splash.hide();
             document.getElementById("popup-background").style.display = "flex";
@@ -423,13 +431,6 @@ Evnt.on("#source-download", "click", (e) => {
         Elem.from("#form-filename").val() + ".json",
         (new SourceCodeFakeNews()).get()
     );
-});
-
-// Source code upload.
-Evnt.on("#source-upload", "click", (e) => {
-    (new FileUploadText(""))
-        .onLoad(SourceCodeFakeNews.applySource)
-        .upload();
 });
 
 // Načíst a zobrazit příklady.

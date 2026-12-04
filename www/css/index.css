@@ -547,6 +547,7 @@ table.editor input.error {
 /* Tlačítko pro download                                  */
 /* ------------------------------------------------------ */
 #btn-download,
+#btn-upload,
 #btn-image {
   color: lightgray;
   cursor: pointer;
@@ -557,11 +558,13 @@ table.editor input.error {
   transition: 0.1s;
 }
 #btn-download:hover,
+#btn-upload:hover,
 #btn-image:hover {
   color: #337ab7;
 }
 
-#btn-image {
+#btn-download,
+#btn-upload {
   margin-right: 0.25em;
 }
 

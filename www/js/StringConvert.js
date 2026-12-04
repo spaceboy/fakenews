@@ -78,4 +78,21 @@ class StringConvert {
         });
         return a.join("");
     }
+
+    static snakeCase (str) {
+        return String(str)
+            .trim()
+            .replace(/ß/g, "ss")
+            .replace(/ẞ/g, "ss")
+            .replace(/[æÆ]/g, "ae")
+            .replace(/[œŒ]/g, "oe")
+            .replace(/[øØ]/g, "o")
+            .replace(/[łŁ]/g, "l")
+            .replace(/[đĐ]/g, "d")
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g, "")
+            .replace(/[^a-z0-9]+/g, "-")
+            .replace(/-{2,}/g, "-")
+            .replace(/^-+|-+$/g, "");
+    }
 }
