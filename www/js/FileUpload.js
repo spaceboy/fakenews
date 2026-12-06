@@ -8,7 +8,8 @@ class UploadFile {
 
     fileUpload;
 
-    acceptStart;
+    // List of acceptable MIME types of files. Empty list => accept all types.
+    acceptMimeTypes;
 
     // Additional parameter for "onLoad"
     param;
@@ -16,12 +17,12 @@ class UploadFile {
     /**
      * Create file uploader.
      *
-     * @param accept Mime/type accepted.
+     * @param accept Mime/types accepted.
      * @param ext    Allowed file extension(s), zB. ".json" or ".jpg, .jpeg, .png".
      * @param params Additional attributes for input element.
      */
     constructor (accept, ext, params) {
-        this.acceptStart = accept;
+        this.acceptMimeTypes = accept ?? [];
         const fu = document.createElement("input");
         fu.type = "file";
         fu.accept = ext;
@@ -57,7 +58,7 @@ class UploadFile {
     }
 
     static getFileExt (fileName) {
-        var ext = fileName.split(".");
+        const ext = fileName.split(".");
         return (
             ext.length
             ? ext.pop()
@@ -70,11 +71,20 @@ class UploadFile {
         if (e.target.files.length < 1) {
             return;
         }
-        if (this.acceptStart && !e.target.files[0].type.startsWith(this.acceptStart)) {
+        const mimeType = e.target.files[0].type;
+        const allowed = Array.isArray(this.acceptMimeTypes)
+            ? this.acceptMimeTypes
+            : [this.acceptMimeTypes];
+        const isAccepted = allowed.some((accepted) => (
+            accepted.endsWith("/*")
+                ? mimeType.startsWith(accepted.slice(0, -1))
+                : mimeType === accepted
+        ));
+        if (allowed.length > 0 && !isAccepted) {
             if (this.callbackOnError) {
                 this.callbackOnError().bind(this);
             }
-            throw Error(`File type mismatch; (${this.acceptStart}) expected, (${e.target.files[0].type}) get.`);
+            throw Error(`File type mismatch; (${this.acceptMimeTypes}) expected, (${e.target.files[0].type}) get.`);
         } else {
             this.processFile(e.target.files[0]);//.bind(this);
         }

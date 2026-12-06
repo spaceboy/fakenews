@@ -349,7 +349,7 @@ function showError (error) {
 
 // Source code upload.
 Evnt.on("#btn-upload", "click", () => {
-    (new FileUploadText("text/json", ".json", {}))
+    (new FileUploadText(["text/json", "application/json"], ".json", {}))
         .onLoad(SourceCodeFakeNews.applySource)
         .upload();
 });
