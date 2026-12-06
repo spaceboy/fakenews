@@ -1,18 +1,51 @@
+/**
+ * Hidden file input wrapper. Opens the file dialog, checks MIME type of the selected file
+ * against the list of accepted types and passes the file to processing.
+ * Subclasses override "processFile".
+ */
 class UploadFile {
 
+    /**
+     * Callback called before the file dialog is opened.
+     *
+     * @type {Function|undefined}
+     */
     callbackOnStart;
 
+    /**
+     * Callback called after the file has been successfully loaded.
+     *
+     * @type {Function|undefined}
+     */
     callbackOnLoad;
 
+    /**
+     * Callback called when the file type is not accepted or loading fails.
+     *
+     * @type {Function|undefined}
+     */
     callbackOnError;
 
+    /**
+     * Hidden input element of type "file".
+     *
+     * @type {HTMLInputElement}
+     */
     fileUpload;
 
-    // List of acceptable MIME types of files. Empty list => accept all types.
-    acceptMimeTypes;
+    /**
+     * List of acceptable MIME types of files. Empty list => accept all types.
+     *
+     * @type {string[]}
+     */
+    acceptMimeTypes = [];
 
-    // Additional parameter for "onLoad"
-    param;
+    /**
+     * Additional attributes for "onLoad".
+     *
+     * @type {array}
+     */
+    param = [];
 
     /**
      * Create file uploader.
@@ -34,21 +67,44 @@ class UploadFile {
         this.fileUpload = fu;
     }
 
+    /**
+     * Register callback called after the file has been successfully loaded.
+     *
+     * @param callback Function (text, file, param).
+     * @returns {UploadFile} This instance (fluent interface).
+     */
     onLoad (callback) {
         this.callbackOnLoad = callback;
         return this;
     }
 
+    /**
+     * Register callback called before the file dialog is opened.
+     *
+     * @param callback Function without arguments.
+     * @returns {UploadFile} This instance (fluent interface).
+     */
     onStart (callback) {
         this.callbackOnStart = callback;
         return this;
     }
 
+    /**
+     * Register callback called when the file type is not accepted or loading fails.
+     *
+     * @param callback Function (error).
+     * @returns {UploadFile} This instance (fluent interface).
+     */
     onError (callback) {
         this.callbackOnError = callback;
         return this;
     }
 
+    /**
+     * Open the file dialog.
+     *
+     * @param param Additional parameter passed to the "onLoad" callback.
+     */
     upload (param) {
         this.param = param;
         if (this.callbackOnStart) {
@@ -57,6 +113,12 @@ class UploadFile {
         this.fileUpload.click();
     }
 
+    /**
+     * Get extension of the file name (the part after the last dot).
+     *
+     * @param fileName Name of the file.
+     * @returns {string} File extension without the dot.
+     */
     static getFileExt (fileName) {
         const ext = fileName.split(".");
         return (
@@ -66,6 +128,13 @@ class UploadFile {
         );
     }
 
+    /**
+     * Handle file selection; checks that the MIME type of the file is in the list of accepted types
+     * (exact match or wildcard like "image/*") and passes the file to processing.
+     *
+     * @param e Change event of the input element.
+     * @throws Error When the MIME type of the file is not accepted.
+     */
     onChange (e) {
         e.preventDefault();
         if (e.target.files.length < 1) {
@@ -90,11 +159,24 @@ class UploadFile {
         }
     }
 
+    /**
+     * Process the selected file. To be overridden in subclasses.
+     *
+     * @param file Selected File object.
+     */
     processFile (file) {
     }
 }
 
+/**
+ * File uploader which reads the selected file as text.
+ */
 class FileUploadText extends UploadFile {
+    /**
+     * Read the file as text and pass it to the "onLoad" callback (or report failure to "onError").
+     *
+     * @param file Selected File object.
+     */
     processFile (file) {
         file.text()
             .then((text) => {
