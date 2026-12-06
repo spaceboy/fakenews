@@ -113,7 +113,8 @@ Evnt.on("#form-main", {
                         "magnificent-glass",
                         "writings",
                         "construction",
-                        "food"
+                        "food",
+                        "technology"
                     ]
                 );
                 break;
@@ -314,7 +315,7 @@ Evnt.on("#form-main", {
     }
 });
 
-// Automatický výpočet výšky obrázku:
+// Image height recalculate:
 Evnt.on("#form-image-height-auto", "click", (e) => {
     e.preventDefault();
     CanvasImage.imageResize(
@@ -347,14 +348,21 @@ function showError (error) {
     alert("ERROR\n" + error);
 }
 
-// Source code upload.
+// Update filename from title (snake-case):
+Evnt.on("#btn-filename-from-title", "click", (e) => {
+    e.preventDefault();
+    let titleText = Elem.from("#form-title").get().value;
+    Elem.from("#form-filename").get().value = StringConvert.snakeCase(titleText);
+});
+
+// Source code upload:
 Evnt.on("#btn-upload", "click", () => {
     (new FileUploadText(["text/json", "application/json"], ".json", {}))
         .onLoad(SourceCodeFakeNews.applySource)
         .upload();
 });
 
-// Generate and then download image.
+// Generate and then download image:
 Evnt.on("#btn-download", "click", (e) => {
     e.preventDefault();
     Splash.show();
@@ -396,14 +404,13 @@ Evnt.on("#popup-image", "click", (e) => {
     Elem.from(e.currentTarget.closest("div")).toggleClass("zoom");
 });
 
-// Vložit obrázek ze schránky (jen v inputu Obrázek z URL).
+// Paste image from clipboard (just for "Image from URL" input):
 Evnt.on("#form-image-url", "paste", (e) => {
     let items = (e.clipboardData || e.originalEvent.clipboardData).items;
     for (var index in items) {
         var item = items[index];
         if (item.kind === 'file') {
-            var blob = item.getAsFile();
-            var reader = new FileReader();
+            const reader = new FileReader();
             reader.onload = function(e) {
                 LoadImage.fromUrl(
                     e.target.result,
@@ -420,7 +427,7 @@ Evnt.on("#form-image-url", "paste", (e) => {
                     }
                 );
             };
-            reader.readAsDataURL(blob);
+            reader.readAsDataURL(item.getAsFile());
         }
     }
 });

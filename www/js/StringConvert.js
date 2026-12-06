@@ -82,6 +82,7 @@ class StringConvert {
     static snakeCase (str) {
         return String(str)
             .trim()
+            .toLowerCase()
             .replace(/ß/g, "ss")
             .replace(/ẞ/g, "ss")
             .replace(/[æÆ]/g, "ae")
