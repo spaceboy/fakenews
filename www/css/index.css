@@ -924,3 +924,9 @@ table.entities-list td:nth-child(2), table.entities-list td:nth-child(6) {
 #subheadline.food::after {
   content: "\f2e7";
 }
+#subheadline.technology::before {
+  content: "\f013";
+}
+#subheadline.technology::after {
+  content: "\f0c3";
+}
